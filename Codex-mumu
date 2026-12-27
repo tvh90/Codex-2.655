@@ -1,79 +1,78 @@
-repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+local s = [==[
+if getgenv().BananaAfkLoaded then return end
+getgenv().BananaAfkLoaded = true
+repeat task.wait(0.5) until game:IsLoaded()
+local Players = game:GetService("Players")
+repeat task.wait(0.5) until Players.LocalPlayer
+local qot = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
+if qot then
+    local a, b = "[=" .. "=[", "]=" .. "=]"
+    pcall(qot, "local s = " .. a .. s .. b .. "\n" .. s)
+end
+local lp, ts, cg, vu, gs, rs, lt = Players.LocalPlayer, game:GetService("TeleportService"), game:GetService("CoreGui"), game:GetService("VirtualUser"), game:GetService("GuiService"), game:GetService("RunService"), game:GetService("Lighting")
+task.spawn(function()
+    pcall(function() if setfpscap then setfpscap(15) end end)
+    pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+    pcall(function() rs:Set3dRenderingEnabled(false) end)
+    pcall(function()
+        lt.GlobalShadows = false
+        lt.FogEnd = 9e9
+        for _, v in ipairs(lt:GetDescendants()) do if v:IsA("PostEffect") then v.Enabled = false end end
+        local t = workspace:FindFirstChildOfClass("Terrain")
+        if t then t.WaterWaveSize, t.WaterWaveSpeed, t.WaterReflectance, t.WaterTransparency = 0, 0, 0, 0 end
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v:IsA("BasePart") then v.Material, v.Reflectance, v.CastShadow = Enum.Material.SmoothPlastic, 0, false
+            elseif v:IsA("Decal") or v:IsA("Texture") then v.Transparency = 1
+            elseif v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") then v.Enabled = false end
+        end
+    end)
+end)
+lp.Idled:Connect(function() pcall(function() vu:CaptureController() vu:ClickButton2(Vector2.new()) end) end)
+local rejoining = false
+local function rejoin()
+    if rejoining then return end
+    rejoining = true
+    task.spawn(function()
+        while true do
+            pcall(function() ts:Teleport(game.PlaceId, lp) end)
+            task.wait(8)
+        end
+    end)
+end
+gs.ErrorMessageChanged:Connect(function(m) if m and m ~= "" then task.wait(2) rejoin() end end)
+ts.TeleportInitFailed:Connect(function() task.wait(5) rejoin() end)
+task.spawn(function()
+    local gui = cg:WaitForChild("RobloxPromptGui", 30)
+    local ov = gui and gui:WaitForChild("promptOverlay", 30)
+    if not ov then return end
+    if ov:FindFirstChild("ErrorPrompt") then task.wait(2) rejoin() end
+    ov.ChildAdded:Connect(function(c) if c.Name == "ErrorPrompt" then task.wait(2) rejoin() end end)
+end)
 getgenv().Key = "31d4bebb966b95e8bd94d7a6"
-getgenv().SettingFarm ={
-    ["Hide UI"] = false,
-    ["Reset Teleport"] = {
-        ["Enabled"] = false,
-        ["Delay Reset"] = 3,
-        ["Item Dont Reset"] = {
-            ["Fruit"] = {
-                ["Enabled"] = true,
-                ["All Fruit"] = true, 
-                ["Select Fruit"] = {
-                    ["Enabled"] = false,
-                    ["Fruit"] = {},
-                },
-            },
-        },
-    },
-    ["White Screen"] = false,
-    ["Lock Fps"] = {
-        ["Enabled"] = true,
-        ["FPS"] = 20,
-    },
-    ["Get Items"] = {
-        ["Saber"] = true,
-        ["Godhuman"] =  true,
-        ["Skull Guitar"] = true,
-        ["Mirror Fractal"] = true,
-        ["Cursed Dual Katana"] = true,
-        ["Upgrade Race V2-V3"] = true,
-        ["Auto Pull Lever"] = true,
-        ["Shark Anchor"] = true, --- if have cdk,sg,godhuman
-    },
-    ["Get Rare Items"] = {
-        ["Rengoku"] = false,
-        ["Dragon Trident"] = false, 
-        ["Pole (1st Form)"] = false,
-        ["Gravity Blade"]  = false,
-    },
-    ["Farm Fragments"] = {
-        ["Enabled"]  = false,
-        ["Fragment"] = 50000,
-    },
-    ["Auto Chat"] = {
-        ["Enabled"] = false,
-        ["Text"] = "",
-    },
-    ["Auto Summon Rip Indra"] = true, --- auto buy haki and craft haki legendary 
-    ["Select Hop"] = { -- 70% will have it
-        ["Hop Server If Have Player Near"] = false, 
-        ["Hop Find Rip Indra Get Valkyrie Helm or Get Tushita"] = true, 
-        ["Hop Find Dough King Get Mirror Fractal"] = false,
-        ["Hop Find Raids Castle [CDK]"] = true,
-        ["Hop Find Cake Queen [CDK]"] = true,
-        ["Hop Find Soul Reaper [CDK]"] = true,
-        ["Hop Find Darkbeard [SG]"] = true,
-        ["Hop Find Mirage [ Pull Lever ]"] = false,
-    },
-    ["Farm Mastery"] = {
-        ["Melee"] = false,
-        ["Sword"] = false,
-    },
-    ["Buy Haki"] = {
-        ["Enhancement"] = false,
-        ["Skyjump"] = true,
-        ["Flash Step"] = true,
-        ["Observation"] = true,
-    },
-    ["Sniper Fruit Shop"] = {
-        ["Enabled"] = true, -- Auto Buy Fruit in Shop Mirage and Normal
-        ["Fruit"] = {"Leopard-Leopard","Kitsune-Kitsune","Dough-Dough","Yeti-Yeti","Gas-Gas","Dragon-Dragon"},
-    },
-    ["Lock Fruit"] = {},
-    ["Webhook"] = {
-        ["Enabled"] = false,
-        ["WebhookUrl"] = "",
-    }
+getgenv().__BANANA_SCRIPT_ROUTE = "kaigod"
+Config = {
+    Team = "Pirates",
+    FastTween = true,
+    AutoHop = true,
+    HopWhenIdle = true,
+    FpsBoost = true,
+    FpsCap = 15,
+    BlockAcc = true,
+    BlackScreen = true,
+    CursedDualKatana = true,
+    SoulGuitar = true,
+    FarmBoneForx2EXP = false,
+    WebhookEnabled = false,
+    WebhookUrl = "",
+    WebhookIntervalMinutes = 120
 }
-loadstring(game:HttpGet("https://raw.githubusercontent.com/obiiyeuem/vthangsitink/main/BananaCat-kaitunBF.lua"))()
+getgenv().Config = Config
+task.spawn(function()
+    for _ = 1, 5 do
+        local ok = pcall(function() assert(loadstring(game:HttpGet("https://banana-hub.xyz/loader/banana.lua")))() end)
+        if ok then break end
+        task.wait(5)
+    end
+end)
+]==]
+loadstring("local s = [=[" .. s .. "]=]\n" .. s)()

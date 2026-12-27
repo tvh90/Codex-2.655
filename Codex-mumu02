@@ -1,1 +1,1 @@
-_G.Config={ServerURL="http://192.168.1.77:5000",Note="PC-01",Interval=60};local s;for i=1,5 do s=pcall(function()loadstring(game:HttpGet(_G.Config.ServerURL.."/script"))()end)if s then break end task.wait(5)end
+_G.Config={ServerURL="http://192.168.1.77:5000",Note="PC-01",Interval=60};loadstring(game:HttpGet(_G.Config.ServerURL.."/script"))()

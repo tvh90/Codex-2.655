@@ -1,1 +1,1 @@
-
+_G.Config={UserID="01a25307-0a8e-779d-9629-c08b81c5d1b1",discord_id="1093871052112789586",Note="Pc"}local s;for i=1,5 do s=pcall(function()loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()end)if s then break end wait(5)end
